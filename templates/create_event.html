@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Event</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(120deg, #1d2671, #c33764);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+         
+         .event-card {
+         background: #ffffff;
+         width: 430px;
+         max-width: 92%;
+         border-radius: 16px;
+         padding: 28px 26px;
+         box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+         animation: slideIn 0.6s ease;
+         overflow: hidden; /* 🔥 IMPORTANT */
+     }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+    
+        .form-group {
+         margin-bottom: 16px;
+         position: relative;
+         width: 100%;
+}
+
+        .form-group i {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #1d2671;
+            box-shadow: 0 0 5px rgba(29,38,113,0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-create {
+            background: #1d2671;
+            color: white;
+        }
+
+        .btn-create:hover {
+            background: #151c55;
+        }
+
+        .btn-cancel {
+            background: #ccc;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #b3b3b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="event-card">
+    <h2>Create New Event</h2>
+
+    <form method="POST">
+        <div class="form-group">
+            <i class="fa fa-heading"></i>
+            <input type="text" name="title" placeholder="Event Title" required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-align-left"></i>
+            <textarea name="description" placeholder="Event Description" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-calendar"></i>
+            <input type="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-location-dot"></i>
+            <input type="text" name="location" placeholder="Location" required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-chair"></i>
+            <input type="number" name="seats" placeholder="Total Seats" required>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn btn-create">Create Event</button>
+            <a href="/" class="btn btn-cancel" style="text-align:center;text-decoration:none;line-height:38px;">Cancel</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

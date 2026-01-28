@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upcoming Events</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="events-bg index-page">
+
+<!-- TOP NAVBAR -->
+<nav class="index-navbar">
+    <div class="brand">🎟 Event Booking System</div>
+
+    <div class="nav-actions">
+        {% if session.get("role") == "user" %}
+        <a href="{{ url_for('my_bookings') }}" class="btn-mybookings">My Bookings</a>
+        {% endif %}
+
+        {% if session.get('user_id') %}
+            <a href="/logout" class="btn-auth">Logout</a>
+        {% else %}
+            <a href="/login" class="btn-auth">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="index-hero">
+    <div class="index-hero-overlay">
+        <h1>Discover Amazing Events</h1>
+        <p>Concerts, Tech Talks, Workshops & More</p>
+        <a href="#events" class="btn-explore">Explore Events</a>
+    </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="events-container">
+    <h2 class="events-title">🔥 Upcoming Events</h2>
+
+    <div class="row g-4">
+        {% for event in events %}
+        <div class="col-md-4">
+            <div class="index-event-card">
+                <h5>{{ event.title }}</h5>
+                <p class="desc">{{ event.description }}</p>
+
+                <p><strong>Date:</strong> {{ event.date }}</p>
+                <p><strong>Location:</strong> {{ event.location }}</p>
+
+                {% if event.available_seats > 0 %}
+                    <span class="seat-badge">Seats Left: {{ event.available_seats }}</span>
+                    <a href="/book/{{ event.id }}" class="btn-book">Book Now</a>
+                {% else %}
+                    <span class="full-badge">Fully Booked</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+
+</html>

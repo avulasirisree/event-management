@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(120deg,#1d2672,#c33765);
+    font-family:"Segoe UI",sans-serif;
+}
+
+.card{
+    background:#fff;
+    width:380px;
+    padding:28px;
+    border-radius:16px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+
+
+h2{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.form-group{
+    position:relative;
+    margin-bottom:16px;
+     overflow:hidden;
+}
+
+.form-group i{
+    position:absolute;
+    top:50%;
+    left:12px;
+    transform:translateY(-50%);
+    color:#777;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:12px 12px 12px 40px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+.form-group select{
+    appearance:none;
+    background:#fff;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.login-link{
+    margin-top:14px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Register</h2>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <i class="fa fa-user"></i>
+            <input type="text" name="name" placeholder="Full Name" required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-envelope"></i>
+            <input type="email" name="email" placeholder="Email" required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <!-- ✅ ROLE DROPDOWN (IMPORTANT) -->
+        <div class="form-group">
+            <i class="fa fa-user-tag"></i>
+            <select name="role" required>
+                <option value="" disabled selected>Select Role</option>
+                <option value="user">User</option>
+                <option value="organizer">Organizer</option>
+                <option value="admin">Admin</option>
+                
+            </select>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="login-link">
+        Already have an account? <a href="/login">Login</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand">🎟 My Bookings</span>
+    <a href="/" class="btn btn-sm btn-light">Back</a>
+</nav>
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-body table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for b in bookings %}
+                    <tr>
+                        <td><span class="badge bg-dark">{{ b.ticket_id }}</span></td>
+                        <td>{{ b.title }}</td>
+                        <td>{{ b.date }}</td>
+                        <td>{{ b.location }}</td>
+                        <td>
+                            <a href="{{ url_for('cancel_booking', ticket_id=b.ticket_id) }}"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to cancel this booking?')">
+                                Cancel
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            No bookings yet
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

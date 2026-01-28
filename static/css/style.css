@@ -1,0 +1,619 @@
+/* GLOBAL BACKGROUND FOR ALL PAGES */
+body {
+    background: url("images/bg2.jpg") ;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: -1;
+}
+
+/* Cards readable */
+.card {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+/* Common background settings */
+body {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Upcoming Events */
+body.events-bg {
+    background-image: url("images/bg2.jpg");
+}
+
+/* Admin Dashboard */
+body.admin-bg {
+    background-image: url("images/bg2.jpg");
+}
+
+/* Organizer Dashboard */
+body.organizer-bg {
+    background-image: url("images/bg2.jpg");
+}
+
+/* Optional overlay for readability */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: -1;
+}
+
+/* Card glass effect */
+.card {
+    background: rgba(255, 255, 255, 0.93);
+    border-radius: 14px;
+}
+/* Center page layout (login & register) */
+.center-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Auth card styling */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* Title */
+.auth-card h4 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+/* Book Event Page */
+.book-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+}
+
+.book-card h2 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.book-info {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.book-info p {
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+/* Booking Success Page */
+.success-bg {
+    min-height: 100vh;
+    background: radial-gradient(circle, #11998e, #38ef7d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.success-icon {
+    font-size: 60px;
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+.success-card p {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+.ticket-box {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 14px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.ticket-box p {
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+/* Book Event Page */
+.book-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 22px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 25px 55px rgba(0,0,0,0.35);
+}
+
+.event-details {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.event-details p {
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+* {
+    box-sizing: border-box;
+}
+/* ===== Improved Event Cards ONLY ===== */
+
+.event-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Hover effect */
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px rgba(0,0,0,0.35);
+}
+
+/* Event title */
+.event-card h5,
+.event-card h4 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Description text */
+.event-card p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* Info labels */
+.event-card strong {
+    color: #333;
+}
+
+/* Seats badge – tag style */
+.event-card .badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+
+
+
+/* Book Now button */
+.event-card .btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+/* Modern Event Card */
+.event-card {
+    border-radius: 18px;
+    padding: 18px;
+    background: #ffffff;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gradient top line */
+.event-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+/* Hover effect */
+.event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.28);
+}
+
+/* Book button style */
+.event-card .btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+}
+.topbar{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 64px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* SAME GRADIENT AS BOOK NOW BUTTON */
+    background: linear-gradient(135deg, #6a77e5, #7a4ca0);
+
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+
+.brand{
+    font-size:20px;
+    font-weight:600;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.brand span{
+    letter-spacing:.4px;
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.welcome{
+    color:#eaeaea;
+    font-size:14px;
+}
+
+/* Login button */
+.btn-login{
+    padding:8px 20px;
+    border-radius:20px;
+    background:#fff;
+    color:#0d6efd;
+    font-weight:600;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.btn-login:hover{
+    background:#e7f0ff;
+}
+
+/* Logout outline button */
+.btn-outline{
+    padding:8px 18px;
+    border-radius:20px;
+    border:1.5px solid #fff;
+    color:#fff;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.btn-outline:hover{
+    background:#fff;
+    color:#0d6efd;
+}
+/* NAVBAR */
+.hero-navbar {
+    background: linear-gradient(135deg,#6a5acd,#8360c3);
+}
+
+/* HERO */
+.hero-section {
+    height: 80vh;
+    background: url("/static/images/hero.png") center/cover no-repeat;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+}
+
+.hero-overlay h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+}
+
+.hero-overlay h2 {
+    font-size: 2rem;
+}
+
+.hero-btn {
+    background: linear-gradient(135deg,#6a5acd,#8360c3);
+    color: #fff;
+    border-radius: 30px;
+    padding: 12px 30px;
+}
+
+/* EVENT CARDS */
+.event-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.15);
+    height: 100%;
+}
+
+.book-btn {
+    background: linear-gradient(135deg,#6a5acd,#8360c3);
+    color: white;
+    border-radius: 25px;
+}
+.events-heading-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.events-heading {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-bottom: 8px;
+    border-bottom: 4px solid #6f42c1;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+.your-events-title {
+    color: #ffffff;          /* ✅ white text */
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+
+    /* ❌ remove blue highlight / background */
+    background: none !important;
+    padding: 0;
+    border-radius: 0;
+
+    /* ✅ improve readability on image */
+    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+}
+
+
+/**************** INDEX PAGE — NEW COLOR THEME ****************/
+
+body.index-page {
+    background: linear-gradient(135deg, #1e272e, #2f3640);
+}
+
+/* NAVBAR */
+body.index-page .index-navbar {
+    position: sticky;
+    top: 0;
+    height: 70px;
+    padding: 0 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #0fb9b1, #20bf6b);
+    color: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    z-index: 999;
+}
+
+body.index-page .brand {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* NAV BUTTONS */
+body.index-page .btn-auth,
+body.index-page .btn-mybookings {
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    background: white;
+    color: #0fb9b1;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+body.index-page .btn-auth:hover,
+body.index-page .btn-mybookings:hover {
+    background: #e6fffa;
+    transform: scale(1.06);
+}
+
+/* HERO */
+body.index-page .index-hero {
+    height: 85vh;
+    background: url("/static/images/hero.png") center/cover no-repeat;
+    position: relative;
+}
+
+body.index-page .index-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30,39,46,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+body.index-page .index-hero-overlay h1 {
+    font-size: 3.9rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+body.index-page .index-hero-overlay p {
+    font-size: 1.3rem;
+    margin-top: 8px;
+    color: #c8f7f3;
+}
+
+/* EXPLORE BUTTON */
+body.index-page .btn-explore {
+    margin-top: 22px;
+    padding: 14px 38px;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+body.index-page .btn-explore:hover {
+    transform: scale(1.08);
+}
+
+/* EVENTS SECTION */
+body.index-page .events-container {
+    padding: 90px 8%;
+}
+
+body.index-page .events-title {
+    text-align: center;
+    color: #f8f9fb;
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 45px;
+    letter-spacing: 1px;
+}
+
+/* EVENT CARDS */
+body.index-page .index-event-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 22px;
+    padding: 26px;
+    height: 100%;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+/* Accent strip */
+body.index-page .index-event-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, #0fb9b1, #ff6b6b);
+}
+
+body.index-page .index-event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+}
+
+body.index-page .index-event-card h5 {
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+/* DESCRIPTION */
+body.index-page .desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* SEATS BADGE */
+body.index-page .seat-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    border-radius: 22px;
+    font-size: 12px;
+    font-weight: 800;
+    background: #e9fff7;
+    color: #20bf6b;
+}
+
+/* FULL BADGE */
+body.index-page .full-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    border-radius: 22px;
+    font-size: 12px;
+    font-weight: 800;
+    background: #ffecec;
+    color: #ff6b6b;
+}
+
+/* BOOK BUTTON */
+body.index-page .btn-book {
+    display: block;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 35px;
+    text-align: center;
+    background: linear-gradient(135deg, #0fb9b1, #20bf6b);
+    color: white;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+body.index-page .btn-book:hover {
+    transform: scale(1.07);
+}
+
+/**************** END INDEX PAGE ****************/

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-bg">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-danger px-4">
+    <span class="navbar-brand">🛠 Admin Dashboard</span>
+    <div>
+        <span class="text-white me-3">Admin</span>
+        <a href="/logout" class="btn btn-sm btn-light">Logout</a>
+    </div>
+</nav>
+
+<div class="container my-4">
+
+    <!-- SUMMARY CARDS -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Total Users</h5>
+                    <h2 class="text-primary">{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Total Events</h5>
+                    <h2 class="text-success">{{ total_events }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Total Bookings</h5>
+                    <h2 class="text-danger">{{ total_bookings }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USERS TABLE -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">👤 Users</div>
+        <div class="card-body table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+                <tbody>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+
+        <td>
+            <span class="badge bg-secondary">{{ u.role }}</span>
+        </td>
+
+        <td>
+            {% if u.is_active == 1 %}
+                <span class="badge bg-success">Active</span>
+            {% else %}
+                <span class="badge bg-danger">Blocked</span>
+            {% endif %}
+        </td>
+
+        <td>
+            {% if u.role == 'user' %}
+                <a href="{{ url_for('change_user_role', user_id=u.id, new_role='organizer') }}"
+                   class="btn btn-sm btn-warning">Make Organizer</a>
+            {% elif u.role == 'organizer' %}
+                <a href="{{ url_for('change_user_role', user_id=u.id, new_role='user') }}"
+                   class="btn btn-sm btn-info">Make User</a>
+            {% endif %}
+
+            {% if u.is_active == 1 %}
+                <a href="{{ url_for('block_user', user_id=u.id) }}"
+                   class="btn btn-sm btn-danger">Block</a>
+            {% else %}
+                <a href="{{ url_for('unblock_user', user_id=u.id) }}"
+                   class="btn btn-sm btn-success">Unblock</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="6" class="text-center text-muted">No users found</td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- EVENTS TABLE -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-success text-white">🎫 Events</div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Seats</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in events %}
+                    <tr>
+                        <td>{{ e.id }}</td>
+                        <td>{{ e.title }}</td>
+                        <td>{{ e.date }}</td>
+                        <td>{{ e.location }}</td>
+                        <td>{{ e.available_seats }} / {{ e.total_seats }}</td>
+                        <td>
+                            {% if e.status == 'approved' %}
+                                <span class="badge bg-success">Approved</span>
+                            {% elif e.status == 'rejected' %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if e.status == 'pending' %}
+                                <a href="{{ url_for('approve_event', event_id=e.id) }}" class="btn btn-sm btn-success">Approve</a>
+                                <a href="{{ url_for('reject_event', event_id=e.id) }}" class="btn btn-sm btn-danger">Reject</a>
+                            {% else %}
+                                --
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No events found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- BOOKINGS TABLE -->
+    <div class="card shadow">
+        <div class="card-header bg-warning">📄 Bookings</div>
+        <div class="card-body table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User ID</th>
+                        <th>Event ID</th>
+                        <th>Ticket ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td>{{ b.id }}</td>
+                        <td>{{ b.user_id }}</td>
+                        <td>{{ b.event_id }}</td>
+                        <td><span class="badge bg-dark">{{ b.ticket_id }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No bookings yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

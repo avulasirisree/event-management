@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Event</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(120deg, #1d2672, #c33765);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+         .event-card {
+         background: #ffffff;
+         width: 430px;
+         max-width: 92%;
+         border-radius: 16px;
+         padding: 28px 26px;
+         box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+         animation: slideIn 0.6s ease;
+         overflow: hidden; /* 🔥 IMPORTANT */
+     }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-card h2 {
+            text-align: center;
+            margin-bottom: 26px;
+            color: #2c2c2c;
+        }
+
+        
+        .form-group {
+        margin-bottom: 16px;
+        position: relative;
+        width: 100%;
+      }
+
+        .form-group i {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 85px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 6px rgba(76,175,80,0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+        }
+
+        .btn-update:hover {
+            opacity: 0.9;
+        }
+
+        .btn-cancel {
+            background: #d3d3d3;
+            color: #333;
+            text-decoration: none;
+            text-align: center;
+            line-height: 38px;
+        }
+
+        .btn-cancel:hover {
+            background: #bcbcbc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="event-card">
+    <h2>Edit Event</h2>
+
+    <!-- Flask will pass event object -->
+    <form method="POST">
+
+        <div class="form-group">
+            <i class="fa fa-heading"></i>
+            <input type="text" name="title"
+                   value="{{ event.title }}"
+                   placeholder="Event Title" required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-align-left"></i>
+            <textarea name="description"
+                      placeholder="Event Description"
+                      required>{{ event.description }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-calendar"></i>
+            <input type="date" name="date"
+                   value="{{ event.date }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-location-dot"></i>
+            <input type="text" name="location"
+                   value="{{ event.location }}"
+                   placeholder="Location" required>
+        </div>
+
+        <div class="form-group">
+            <i class="fa fa-chair"></i>
+            <input type="number" name="seats"
+                   value="{{ event.seats }}"
+                   placeholder="Total Seats" required>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn btn-update">
+                Update Event
+            </button>
+            <a href="javascript:history.back()" class="btn btn-cancel">
+           Cancel
+           </a>
+
+            </a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
